@@ -63,24 +63,6 @@ export const team: TeamMember[] = [
     ],
   },
   {
-    id: 'graciela-salazar',
-    name: 'Graciela Salazar',
-    role: { it: 'Consulente di Viaggio', en: 'Travel Consultant' },
-    bio: {
-      it: `Nata in Uruguay, madre di tre figli e guida turistica. Ha attraversato il Sud America con i suoi genitori, esplorato l'Europa e si è poi trasferita in Italia, ottenendo la cittadinanza. La passione per i viaggi l'ha portata a visitare oltre 35 Paesi. Si è specializzata ottenendo le Certificazioni per: Australia, Nuova Zelanda, Isole Cook, Figi, Samoa e Polinesia. Ora lavora come guida di gruppo, tour leader e consulente di viaggio.`,
-      en: `Born in Uruguay, mother of three and a tour guide. She has travelled through South America, explored Europe and moved to Italy where she obtained citizenship. Her passion for travel has taken her to over 35 countries. She holds specialist certifications for Australia, New Zealand, Cook Islands, Fiji, Samoa and Polynesia. She now works as a group guide, tour leader and travel consultant.`,
-    },
-    photo: '/images/team/graciela-salazar.webp',
-    photoPosition: '50% 35%',
-    email: 'info@progettoaustralia.com',
-    logos: [
-      { src: '/images/logos/aussie-specialist.webp', alt: 'Australia Specialist' },
-      { src: '/images/logos/nz-specialist.webp', alt: 'New Zealand Specialist' },
-      { src: '/images/logos/fiji-specialist.webp', alt: 'Fiji Specialist' },
-      { src: '/images/logos/cook-specialist.webp', alt: 'Cook Islands Specialist' },
-    ],
-  },
-  {
     id: 'lucia-bonizzato',
     name: 'Lucia Bonizzato',
     role: { it: 'Consulente di Viaggio', en: 'Travel Consultant' },
