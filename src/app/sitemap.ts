@@ -7,10 +7,15 @@ import { destinations } from '@/data/destinations';
 const BASE_URL = 'https://www.progettoaustralia.com';
 const LOCALES = ['it', 'en'] as const;
 
-function urls(path: string, priority: number, changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] = 'monthly') {
+function urls(
+  path: string,
+  priority: number,
+  changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] = 'monthly',
+  lastModDate?: string,
+) {
   return LOCALES.map((locale) => ({
     url: `${BASE_URL}/${locale}${path}`,
-    lastModified: new Date(),
+    lastModified: lastModDate ? new Date(lastModDate) : new Date(),
     changeFrequency,
     priority,
     alternates: {
@@ -35,14 +40,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const blogRoutes = blogPosts.flatMap((post) =>
-    urls(`/blog/${post.slug}`, 0.7, 'monthly')
+    urls(`/blog/${post.slug}`, 0.7, 'monthly', post.date)
   );
 
   const mdxPosts = getAllMdxBlogPosts();
   const staticSlugs = new Set(blogPosts.map((p) => p.slug));
   const mdxBlogRoutes = mdxPosts
     .filter((p) => !staticSlugs.has(p.slug))
-    .flatMap((post) => urls(`/blog/${post.slug}`, 0.7, 'monthly'));
+    .flatMap((post) => urls(`/blog/${post.slug}`, 0.7, 'monthly', post.date));
 
   const itineraryRoutes = itineraries.flatMap((it) =>
     urls(`/travel-ideas/${it.slug}`, 0.8, 'monthly')
